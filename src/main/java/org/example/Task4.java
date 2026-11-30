@@ -1,51 +1,28 @@
 package org.example;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class Task4 {
-    static WebDriver driver;                                   // current browser
-    static List<WebDriver> allDrivers = new ArrayList<>();     // keeps every opened browser
 
-    public static void main(String[] args) throws InterruptedException {
-        anjineya();
-    }
+    public static void main(String[] args) {
 
-    static void anjineya() throws InterruptedException {
-        driver = new ChromeDriver();
-        allDrivers.add(driver);
-        driver.get("https://maya.adityauniversity.in/");
-        driver.manage().window().maximize();
-        Thread.sleep(3000);
-        veera();
-        kan();
-        ram();
-    }
+        WebDriver driver = new ChromeDriver();
 
-    static void veera() throws InterruptedException {
-        driver = new EdgeDriver();
-        allDrivers.add(driver);
-        driver.get("https://maya.adityauniversity.in/");
-        driver.manage().window().maximize();
-        Thread.sleep(3000);
-    }
+        driver.get("https://www.saucedemo.com/");
 
-    static void kan() throws InterruptedException {
-        driver = new FirefoxDriver();
-        allDrivers.add(driver);
-        driver.get("https://maya.adityauniversity.in/");
-        driver.manage().window().maximize();
-        Thread.sleep(3000);
-    }
+        // CSS Selector using ID
+        driver.findElement(By.cssSelector("#user-name"))
+                .sendKeys("standard_user");
 
-    static void ram() {
-        for (WebDriver d : allDrivers) {
-            d.quit();
-        }
-        allDrivers.clear();
+        // CSS Selector using ID
+        driver.findElement(By.cssSelector("#password"))
+                .sendKeys("secret_sauce");
+
+        // CSS Selector using Tag Name
+        System.out.println(driver.findElement(By.cssSelector("input")).getTagName());
+
+        driver.quit();
     }
 }

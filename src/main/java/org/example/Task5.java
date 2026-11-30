@@ -1,5 +1,4 @@
 package org.example;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -12,16 +11,12 @@ public class Task5 {
 
         driver.get("https://www.saucedemo.com/");
 
-        // CSS Selector using ID
-        driver.findElement(By.cssSelector("#user-name"))
+        // CSS Attribute Selector
+        driver.findElement(By.cssSelector("input[placeholder='Username']"))
                 .sendKeys("standard_user");
 
-        // CSS Selector using ID
-        driver.findElement(By.cssSelector("#password"))
+        driver.findElement(By.cssSelector("input[placeholder='Password']"))
                 .sendKeys("secret_sauce");
-
-        // CSS Selector using Tag Name
-        System.out.println(driver.findElement(By.cssSelector("input")).getTagName());
 
         driver.quit();
     }

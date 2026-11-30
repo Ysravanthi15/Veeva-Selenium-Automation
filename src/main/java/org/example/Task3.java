@@ -1,32 +1,53 @@
 package org.example;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-public class Task3 {
-    public static void main(String[] args) {
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 
-        WebDriver driver = new ChromeDriver();
+import java.util.ArrayList;
+import java.util.List;
 
-        driver.get("https://www.saucedemo.com/");
+public class Task3
+{
+    static WebDriver driver;                                   // current browser
+    static List<WebDriver> allDrivers = new ArrayList<>();     // keeps every opened browser
+
+    public static void main(String[] args) throws InterruptedException {
+        anjineya();
+    }
+
+    static void anjineya() throws InterruptedException {
+        driver = new ChromeDriver();
+        allDrivers.add(driver);
+        driver.get("https://maya.adityauniversity.in/");
         driver.manage().window().maximize();
+        Thread.sleep(3000);
+        veera();
+        kan();
+        ram();
+    }
 
-        // Locate username field
-        WebElement username = driver.findElement(By.id("user-name"));
+    static void veera() throws InterruptedException {
+        driver = new EdgeDriver();
+        allDrivers.add(driver);
+        driver.get("https://maya.adityauniversity.in/");
+        driver.manage().window().maximize();
+        Thread.sleep(3000);
+    }
 
-        // getAttribute()
-        System.out.println("Attribute: " +
-                username.getAttribute("placeholder"));
+    static void kan() throws InterruptedException {
+        driver = new FirefoxDriver();
+        allDrivers.add(driver);
+        driver.get("https://maya.adityauniversity.in/");
+        driver.manage().window().maximize();
+        Thread.sleep(3000);
+    }
 
-        // getText()
-        WebElement heading = driver.findElement(By.className("login_logo"));
-
-        System.out.println("Text: " + heading.getText());
-
-        // getTagName()
-        System.out.println("Tag Name: " + username.getTagName());
-
-        driver.quit();
+    static void ram() {
+        for (WebDriver d : allDrivers) {
+            d.quit();
+        }
+        allDrivers.clear();
     }
 }
 
